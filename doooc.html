@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 60-Day YouTube Client Execution Playbook</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Configure Tailwind & Custom Font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                    }
+                },
+            },
+        }
+    </script>
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom styles for sidebar navigation */
+        .sidebar-nav a {
+            display: block;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+            font-weight: 500;
+        }
+
+        .sidebar-nav a.active,
+        .sidebar-nav a:hover {
+            background-color: #1e293b; /* slate-800 */
+            color: #ffffff; /* white */
+        }
+        
+        /* Custom styles for generated accordions */
+        .accordion-header {
+            transition: background-color 0.2s ease-in-out;
+        }
+        
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out;
+            overflow: hidden;
+        }
+        
+        .accordion-content.hidden {
+            max-height: 0;
+        }
+
+        /* Custom styles for headings */
+        main h2 {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 700; /* font-bold */
+            color: #1e293b; /* slate-800 */
+            margin-top: 3rem; /* mt-12 */
+            padding-bottom: 0.5rem; /* pb-2 */
+            border-bottom: 2px solid #e2e8f0; /* border-b-2 border-slate-200 */
+        }
+        
+        main h3 {
+            font-size: 1.5rem; /* text-2xl */
+            font-weight: 600; /* font-semibold */
+            color: #334155; /* slate-700 */
+            margin-top: 2rem; /* mt-8 */
+        }
+        
+        main p {
+            font-size: 1.125rem; /* text-lg */
+            line-height: 1.75; /* leading-relaxed */
+            color: #475569; /* slate-600 */
+            margin-top: 1rem; /* mt-4 */
+        }
+        
+        main ul {
+            list-style-type: disc;
+            margin-left: 1.5rem; /* ml-6 */
+            margin-top: 1rem; /* mt-4 */
+            font-size: 1.125rem; /* text-lg */
+            color: #475569; /* slate-600 */
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem; /* space-y-2 */
+        }
+        
+        main ol {
+            list-style-type: decimal;
+            margin-left: 1.5rem; /* ml-6 */
+            margin-top: 1rem; /* mt-4 */
+            font-size: 1.125rem; /* text-lg */
+            color: #475569; /* slate-600 */
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem; /* space-y-2 */
+        }
+
+        /* Custom Callout Styles */
+        .callout {
+            display: flex;
+            gap: 1rem; /* gap-4 */
+            margin: 1.5rem 0; /* my-6 */
+            padding: 1.5rem; /* p-6 */
+            border-radius: 0.5rem; /* rounded-lg */
+            border-left-width: 4px;
+        }
+        
+        .callout-icon {
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+        
+        /* Idea Callout */
+        .callout-idea {
+            background-color: #f0f9ff; /* brand-50 */
+            border-color: #0ea5e9; /* brand-500 */
+        }
+        .callout-idea .callout-icon { color: #0ea5e9; /* brand-500 */ }
+        .callout-idea p, .callout-idea h3, .callout-idea ol, .callout-idea ul { 
+            color: #0369a1; /* brand-700 */
+            margin-top: 0; 
+        }
+        
+        /* Warning Callout */
+        .callout-warning {
+            background-color: #fffbeb; /* yellow-50 */
+            border-color: #f59e0b; /* yellow-500 */
+        }
+        .callout-warning .callout-icon { color: #f59e0b; /* yellow-500 */ }
+        .callout-warning p, .callout-warning h3 { 
+            color: #b45309; /* yellow-700 */
+            margin-top: 0; 
+        }
+        
+        /* Danger Callout */
+        .callout-danger {
+            background-color: #fef2f2; /* red-50 */
+            border-color: #ef4444; /* red-500 */
+        }
+        .callout-danger .callout-icon { color: #ef4444; /* red-500 */ }
+        .callout-danger p, .callout-danger h3 { 
+            color: #b91c1c; /* red-700 */
+            margin-top: 0; 
+        }
+
+        /* Success Callout */
+        .callout-success {
+            background-color: #f0fdf4; /* green-50 */
+            border-color: #22c55e; /* green-500 */
+        }
+        .callout-success .callout-icon { color: #22c55e; /* green-500 */ }
+        .callout-success p, .callout-success h3 { 
+            color: #15803d; /* green-700 */
+            margin-top: 0; 
+        }
+
+        /* Highlight spans */
+        .highlight-teal { background-color: #ccfbf1; color: #115e59; padding: 0.1em 0.3em; border-radius: 4px; font-weight: 500;}
+        .highlight-yellow { background-color: #fef9c3; color: #854d0e; padding: 0.1em 0.3em; border-radius: 4px; font-weight: 500;}
+        .highlight-blue { background-color: #dbeafe; color: #1e40af; padding: 0.1em 0.3em; border-radius: 4px; font-weight: 500;}
+
+        /* Plan Checkboxes */
+        .plan-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem; /* gap-3 */
+            font-size: 1.125rem; /* text-lg */
+            color: #475569; /* slate-600 */
+        }
+        .plan-item i {
+            width: 20px;
+            height: 20px;
+            color: #0ea5e9; /* brand-500 */
+            flex-shrink: 0;
+        }
+
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-300 font-sans">
+
+    <div class="md:flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-1/4 lg:w-1/5 xl:w-1/6 p-6 md:p-8 bg-slate-900 md:sticky md:top-0 md:h-screen md:overflow-y-auto border-b md:border-b-0 md:border-r border-slate-700">
+            <div class="flex items-center gap-3 mb-6">
+                <i data-lucide="film" class="w-8 h-8 text-brand-400"></i>
+                <h1 class="text-xl font-bold text-white">YouTube Playbook</h1>
+            </div>
+            <nav class="sidebar-nav flex flex-col gap-1">
+                <!-- Navigation links will be inserted here by JavaScript -->
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="w-full md:w-3/4 lg:w-4/5 xl:w-5/6 bg-white md:rounded-l-2xl shadow-2xl">
+            <div class="max-w-4xl mx-auto p-6 md:p-12 lg:p-16">
+                <!-- Header -->
+                <header class="mb-12">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">The 60-Day YouTube Client Execution Playbook</h1>
+                    <p class="mt-4 text-xl text-slate-600">
+                        This playbook reveals how you can sign 5-10 new high-ticket clients as a coach, consultant, or agency owner using YouTube videos—no ad spend, cold DMs, or short-form content required.
+                    </p>
+                </header>
+
+                <hr class="my-12 border-slate-200">
+
+                <!-- Section: Table of Contents -->
+                <section id="section-toc">
+                    <h2 class="flex items-center gap-3">
+                        <i data-lucide="book-open" class="w-7 h-7"></i>
+                        Table of Contents
+                    </h2>
+                    <ul id="toc-list" class="!list-none !ml-0 mt-6 space-y-3">
+                        <!-- TOC links will also be mirrored here -->
+                    </ul>
+                </section>
+
+                <hr class="my-12 border-slate-200">
+                
+                <!-- The rest of the content will be dynamically parsed -->
+                
+                <section id="section-1">
+                    <h2>Section 1: Why YouTube Is the Only Scalable Client Acquisition Channel</h2>
+                    <p>If you're still relying on short-form content, paid ads, cold outreach, or appointment setters, let me show you why those methods are getting harder and more expensive—and why YouTube is becoming the only scalable option.</p>
+                    
+                    <h3>⚠️ The 4 Methods That Are Quietly Failing You</h3>
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>1. Short-Form Content (Instagram, TikTok, LinkedIn)</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p>You know the drill. Wake up, post a Reel. Engage with comments. Post another one. Repeat tomorrow. And the day after.</p>
+                            <p><strong>The problem:</strong> You're spending 2-3 hours per day creating content that dies in 48 hours. The leads who do reach out? They see you as a "free teacher" on social media, not someone they should pay $5K-$25K to work with.</p>
+                            <p><strong>The math:</strong> 60-90 hours/month to maybe get 10-20 low-quality leads. That's not a system—that's a second full-time job.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>2. Paid Ads</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p>They worked great at first. $30-$50 per lead. Positive ROI. Then costs started climbing. Now you're at $80-$100+ per lead, constantly testing new creatives, and the moment you pause ads, everything stops.</p>
+                            <p><strong>The reality:</strong> You're renting attention. Every dollar you spent last month built zero long-term value. And you can't predict next month—algorithm changes, ad fatigue, and rising costs mean your results swing wildly.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>3. Cold DMs &amp; Emails</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p>Let's be honest—nobody likes doing this. You (or your VA) are sending 50-100 messages per day. Getting 1-3% response rates. Dealing with "not interested" replies and accounts getting flagged for spam.</p>
+                            <p>Even when someone responds, they're skeptical because you interrupted them. You're starting every conversation from a place of resistance.</p>
+                            <p><strong>The reality:</strong> It's demoralizing, doesn't scale, and makes you look like you're chasing instead of being the authority people want to work with.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>4. Appointment Setter Hell</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p>You hired a setter thinking they'd solve your problems. Instead: 50% show-up rates, confused prospects, and you can't tell if the setter is bad or if your leads are just unconvertible.</p>
+                            <p><strong>The reality:</strong> Setters can only work with the quality of leads you give them. If you're feeding them cold, uneducated prospects, no amount of setter skill will fix that.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout callout-idea">
+                        <div class="callout-icon">
+                            <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="!mt-0">The Common Problem</h3>
+                            <p>Here's what all of these methods have in common, and why they're fundamentally broken:</p>
+                            <ol>
+                                <li><strong>They require constant input to generate output</strong> - Stop posting → leads stop. Stop paying for ads → leads stop. Stop sending DMs → leads stop. Fire your setter → leads stop.</li>
+                                <li><strong>They produce low-quality, unconvinced leads</strong> - None of these methods pre-sell prospects. They don't educate. They don't build trust. They don't demonstrate your expertise.</li>
+                                <li><strong>They don't compound</strong> - The Reel you posted last month doesn't help you this month. The ad you ran last quarter isn't generating leads today.</li>
+                                <li><strong>They're burning you out</strong> - You're exhausted. You feel like you're always "on." Always posting, always tweaking ads, always sending messages, always managing setters.</li>
+                            </ol>
+                            <p><strong>This is not a sustainable business model. It's a job you created for yourself.</strong></p>
+                        </div>
+                    </div>
+
+                    <h3>🚀 Why YouTube Changes Everything</h3>
+                    <p>When someone finds you on YouTube, they're in a completely different mindset than on Instagram or TikTok:</p>
+                    <ul>
+                        <li>They're <strong>actively searching</strong> for solutions to specific problems</li>
+                        <li>They're willing to invest <strong>10-40 minutes</strong> watching your content (demonstrating serious buying intent)</li>
+                        <li>They're looking for <strong>deep expertise</strong>, not entertainment</li>
+                        <li>They're in "<strong>learning mode</strong>," which means they're ready to invest in themselves</li>
+                    </ul>
+
+                    <div class="callout callout-success">
+                        <div class="callout-icon">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p><strong>YouTube isn't social media. It's the world's second-largest search engine, and it functions more like Google than Instagram.</strong></p>
+                        </div>
+                    </div>
+
+                    <h3>♾️ Evergreen Assets</h3>
+                    <p>Every Instagram Reel or TikTok video you create has a lifespan of about 24-48 hours. After that, it's dead. It's buried in your profile, never to be seen again unless someone manually scrolls back through your entire feed.</p>
+                    <p><strong>YouTube videos are different.</strong> They're <strong>evergreen assets</strong> that work for you 24/7 for months or even years.</p>
+                    <p>Think about it this way: every YouTube video you create is like hiring a sales representative who:</p>
+                    <ul>
+                        <li>✅ Never sleeps</li>
+                        <li>✅ Never takes a vacation</li>
+                        <li>✅ Never asks for a raise</li>
+                        <li>✅ Works for you for free, forever</li>
+                        <li>✅ Gets better at their job over time as the algorithm learns who to show them to</li>
+                    </ul>
+
+                    <div class="callout callout-idea">
+                        <div class="callout-icon">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p>A single YouTube video you create today can still be generating qualified leads for your business <strong>three years from now</strong>. This is the fundamental difference between building a content library and being stuck on a treadmill.</p>
+                            <p><strong>The goal isn't to "create content." The goal is to build a system of automated sales representatives.</strong></p>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="my-12 border-slate-200">
+
+                <section id="section-2">
+                    <h2>Section 2: The 4-Layer YouTube Client Funnel™</h2>
+                    <h3>❌ Why Random "Value" Videos Don't Convert</h3>
+                    <p>The most common advice you'll hear about YouTube is to "provide value" by posting educational tips consistently. Here's what that actually does: it positions you as a free teacher, not as a business they should hire.</p>
+                    <p>When you post random value videos with no intentional structure, you create an audience of perpetual learners who will watch everything you make but never buy. They're not moving through a buyer's journey—they're just consuming free education.</p>
+                    <p><strong>An intentional buyer's journey is different.</strong> It systematically guides a viewer through stages of awareness, eliminating objections and building conviction along the way. This is what the 4-Layer YouTube Client Funnel™ does.</p>
+                    
+                    <h3>🎯 The Foundation: Crystal-Clear Ideal Client Profile (ICP)</h3>
+                    <p>Before you create a single video, you must be ruthlessly clear on who you're speaking to.</p>
+                    <p>Your ICP should be specific enough that you could describe them in a single sentence:</p>
+                    <p><em>"I help [specific type of business owner] who are [current situation] and want [specific outcome] by [your unique method]."</em></p>
+                    <p><strong>Example:</strong> "I help 6-figure B2B consultants who are stuck on the content treadmill and want predictable, high-ticket client acquisition by building a 4-layer YouTube funnel."</p>
+                    
+                    <div class="callout callout-idea">
+                        <div class="callout-icon">
+                            <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p>The more specific your ICP, the easier every other decision becomes—from video topics to scripting to calls-to-action.</p>
+                        </div>
+                    </div>
+
+                    <h3>🏗️ The 4-Layer System: How It Works</h3>
+                    <p>The funnel is designed to create a complete psychological journey. Each layer has a specific job, and together they systematically eliminate objections and build unshakable conviction in your prospects.</p>
+                    
+                    <hr class="my-8 border-slate-200">
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Layer 1: Discovery (The Bait)</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p><strong>Psychological Goal:</strong> Capture attention and make your ICP problem-aware. This layer acts as a "dog whistle" for the most motivated people in your market.</p>
+                            <p><strong>Video Type:</strong> Discovery-focused content that your ideal clients are actively searching for.</p>
+                            <p><strong>Examples:</strong></p>
+                            <ul>
+                                <li>"How to Get Clients for Your SaaS Consulting Business"</li>
+                                <li>"Why Agency Owners Are Switching from Meta Ads to YouTube"</li>
+                                <li>"The Real Reason Your Coaching Business Hit a Revenue Ceiling"</li>
+                            </ul>
+                            <p><strong>Content Strategy:</strong></p>
+                            <ul>
+                                <li><strong>Search-Based Videos:</strong> Target specific phrases your ICP types into YouTube's search bar</li>
+                                <li><strong>Curiosity-Driven Hooks:</strong> Use pattern-interrupt or trend-jacking</li>
+                                <li><strong>Problem Diagnosis:</strong> Make viewers aware of a problem they didn't know they had</li>
+                            </ul>
+                            <p><strong>Primary Call-to-Action:</strong> Guide viewers deeper into your ecosystem by linking to Layer 2 content. Use:</p>
+                            <ul>
+                                <li>In-video verbal mentions</li>
+                                <li>Pinned comment with direct link</li>
+                                <li>End-screen cards</li>
+                                <li>Description links in the first 2 lines</li>
+                            </ul>
+                            <p><strong>Success Metric:</strong> Your Layer 1 videos should drive viewers to Layer 2. Track the click-through rate on your internal links.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Layer 2: Free Trainings (The Engine)</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p><strong>Psychological Goal:</strong> Establish authority and shift prospects from problem-aware to solution-aware and product-aware. This is where you demonstrate your unique methodology and prove you have the answer they've been looking for.</p>
+                            <p><strong>Video Type:</strong> In-depth, long-form training (40 minutes to 2+ hours).</p>
+                            <p><strong>Examples:</strong></p>
+                            <ul>
+                                <li>"The Complete Cold Email System I Used to Generate $3M for Clients"</li>
+                                <li>"Free Course: How to Scale a Coaching Business Without Paid Ads"</li>
+                                <li>"The Exact 4-Layer Funnel I Use to Sign High-Ticket Clients on YouTube"</li>
+                            </ul>
+                            <div class="callout callout-idea">
+                                <div class="callout-icon">
+                                    <i data-lucide="zap" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p><strong>Why This Layer is the "Engine":</strong> This is the most important video in your entire funnel. It's where cold traffic becomes warm, educated leads. When someone watches a 60-minute training from you, they've made a significant time investment. They're no longer casual browsers—they're serious buyers evaluating whether you're the right solution.</p>
+                                </div>
+                            </div>
+                            <p><strong>Content Strategy:</strong></p>
+                            <ul>
+                                <li>Teach your complete system or methodology</li>
+                                <li>Make it tactical enough that someone could implement it themselves (but will realize hiring you is faster)</li>
+                                <li>Include real examples, case studies, or behind-the-scenes walkthroughs</li>
+                                <li>Position your offer as the natural next step</li>
+                            </ul>
+                            <p><strong>Primary Calls-to-Action (Multi-Pronged Approach):</strong></p>
+                            <ol>
+                                <li><strong>Direct CTA to your offer</strong> for decisive action-takers</li>
+                                <li><strong>CTA to Layer 3</strong> for those who need more specific information</li>
+                                <li><strong>CTA to Layer 4</strong> for those who need proof</li>
+                            </ol>
+                            <p><strong>Success Metric:</strong> Watch time and conversion rate to booked calls. This video should generate the majority of your sales calls.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Layer 3: Niche Videos (The Convincer)</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                             <p><strong>Psychological Goal:</strong> Dismantle skepticism and prove your expertise beyond a shadow of a doubt. This layer is for sophisticated prospects who need to understand the granular details of your process before committing.</p>
+                            <p><strong>Video Type:</strong> Highly specific, tactical videos that break down individual components of your methodology.</p>
+                            <p><strong>Examples:</strong></p>
+                            <ul>
+                                <li>"How to Write Cold Email Subject Lines That Get 60%+ Open Rates"</li>
+                                <li>"The Exact YouTube Thumbnail Framework That Doubled My Click-Through Rate"</li>
+                                <li>"The 5-Minute Client Qualification Script I Use on Discovery Calls"</li>
+                            </ul>
+                            <p><strong>Why This Layer Works:</strong> These videos serve two purposes:</p>
+                            <ol>
+                                <li>They demonstrate mastery of your craft at a granular level</li>
+                                <li>They let prospects "try before they buy" by implementing small parts of your system</li>
+                            </ol>
+                            <p><strong>Content Strategy:</strong></p>
+                            <ul>
+                                <li>Create 10-15 videos that each cover one specific element of your system</li>
+                                <li>Make them actionable and tactical</li>
+                                <li>Reference your Layer 2 training for the "big picture" context</li>
+                                <li>Reference your Layer 4 case studies to show the end result</li>
+                            </ul>
+                            <p><strong>Primary Calls-to-Action:</strong></p>
+                            <ol>
+                                <li>Strong CTA to your offer</li>
+                                <li>CTA to Layer 4: "See how this played out for one of my clients"</li>
+                            </ol>
+                            <p><strong>Success Metric:</strong> These videos may get fewer views, but they should have the highest conversion rate to calls because viewers are deeply engaged.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Layer 4: Social Proof (The Closer)</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p><strong>Psychological Goal:</strong> Build trust through validation and create FOMO (Fear Of Missing Out). This layer shows prospects that people just like them have succeeded using your system.</p>
+                            <p><strong>Video Type:</strong> Client interviews, case studies, and behind-the-scenes success stories.</p>
+                            <p><strong>Examples:</strong></p>
+                            <ul>
+                                <li>"How [Client Name] Went from $10K to $50K/Month Using Our YouTube System"</li>
+                                <li>"Client Interview: [Name] Shares How We 3x'd Their Coaching Business in 90 Days"</li>
+                                <li>"Behind the Scenes: Building a $100K YouTube Funnel for [Client]"</li>
+                            </ul>
+                            <div class="callout callout-success">
+                                <div class="callout-icon">
+                                    <i data-lucide="target" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p><strong>Why This Layer is the "Closer":</strong> Prospects can be skeptical of your claims, but they trust other buyers. When they see someone who looks like them, sounds like them, and had the same problems as them succeeding with your system, objections evaporate.</p>
+                                </div>
+                            </div>
+                            <p><strong>Content Strategy:</strong></p>
+                            <ul>
+                                <li>Interview real clients (or use your own results if you're just starting)</li>
+                                <li>Focus on the before/after transformation</li>
+                                <li>Let the client tell the story in their own words</li>
+                                <li>Include specific numbers and timelines</li>
+                                <li>Address common objections naturally in the conversation</li>
+                            </ul>
+                            <p><strong>Structure for a Case Study Video:</strong></p>
+                            <ol>
+                                <li><strong>Introduction (0-2 min):</strong> Who is this client? What was their situation before?</li>
+                                <li><strong>The Problem (2-5 min):</strong> What specific challenges were they facing?</li>
+                                <li><strong>The Solution (5-10 min):</strong> What did you do for them? What was the process?</li>
+                                <li><strong>The Results (10-12 min):</strong> What changed? Include specific metrics.</li>
+                                <li><strong>Advice for Viewers (12-15 min):</strong> What would the client say to someone considering working with you?</li>
+                            </ol>
+                            <p><strong>Primary Call-to-Action:</strong> One single, direct CTA: "Ready to get similar results? Book your free strategy call: [link]"</p>
+                            <p><strong>Success Metric:</strong> Conversion rate to booked calls. This layer should have the highest close rate because viewers are already convinced.</p>
+                        </div>
+                    </div>
+
+                    <hr class="my-8 border-slate-200">
+                    
+                    <h3>⚠️ The 3 Most Expensive Mistakes (And How to Avoid Them)</h3>
+                    
+                    <div class="callout callout-danger">
+                        <div class="callout-icon">
+                            <i data-lucide="x-circle" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="!mt-0">Mistake #1: The Broad Content Trap (All Layer 1, No Conversion System)</h3>
+                            <p><strong>What it looks like:</strong> You create a bunch of "How to Grow Your Business" or "Top 5 Marketing Tips" videos. They get decent views. But no one books calls.</p>
+                            <p><strong>Why it fails:</strong> You're attracting cold traffic with no system to warm them up or convert them. Broad content brings in browsers, not buyers.</p>
+                            <p><strong>The fix:</strong> Always pair Layer 1 content with a clear path to Layer 2. Every discovery video should have a strong CTA guiding viewers to your in-depth training.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout callout-danger">
+                        <div class="callout-icon">
+                            <i data-lucide="x-circle" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="!mt-0">Mistake #2: The Niche Echo Chamber (All Layer 3, No New Audience)</h3>
+                            <p><strong>What it looks like:</strong> You only create hyper-specific videos like "How to Write Email Subject Lines" or "The Best CRM for Coaches." The content is excellent, but videos are stuck at 200-500 views.</p>
+                            <p><strong>Why it fails:</strong> The YouTube algorithm has no broader audience data to work with. Your videos can't escape your tiny existing audience, so you never build demand.</p>
+                            <p><strong>The fix:</strong> Create Layer 1 discovery content to feed new viewers into your ecosystem. Once they're in, Layer 3 nurtures them.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="callout callout-danger">
+                        <div class="callout-icon">
+                            <i data-lucide="x-circle" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="!mt-0">Mistake #3: The Missing Bridge (No Layer 2 "Engine")</h3>
+                            <p><strong>What it looks like:</strong> You have some broad videos and some niche videos, but nothing in between. You try to push viewers straight from "How to Grow Your Coaching Business" to a sales call.</p>
+                            <p><strong>Why it fails:</strong> Cold viewers aren't ready to book a call. They need education and trust-building first. Without the Layer 2 "engine," you're trying to convert people who aren't warm yet.</p>
+                            <p><strong>The fix:</strong> Build core, in-depth training videos (Layer 2) that sit between your discovery content and your sales call. These are the most important videos in your funnel.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <hr class="my-12 border-slate-200">
+                
+                <section id="section-3">
+                    <h2>Section 3: The Architect's Toolkit—Step-by-Step Implementation</h2>
+                    <h3>💡 Part 1: Ideation Strategy for Each Layer</h3>
+                    <p>The biggest challenge most business owners face is figuring out what videos to create. Here's the exact process for generating ideas for each layer of your funnel.</p>
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Layer 1: Discovery Video Ideas</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p><strong>Goal:</strong> Find topics your ICP is actively searching for or will click on immediately.</p>
+                            <p><strong>Method 1: YouTube Search Research</strong></p>
+                            <ol>
+                                <li>Go to YouTube and start typing phrases your ICP would search for</li>
+                                <li>Let YouTube's autocomplete suggest the most common searches</li>
+                                <li>Write down every suggested phrase</li>
+                            </ol>
+                            <p>Example: If you help agency owners, type:</p>
+                            <ul>
+                                <li>"How to get clients for..."</li>
+                                <li>"How to scale an agency..."</li>
+                                <li>"Why my agency isn't..."</li>
+                            </ul>
+                            <p><strong>Method 2: Competitor Research</strong></p>
+                            <ol>
+                                <li>Find 3-5 channels in your niche that are slightly ahead of you</li>
+                                <li>Sort their videos by "Most Popular"</li>
+                                <li>Identify which topics got the most views</li>
+                                <li>Create your own version with a unique angle</li>
+                            </ol>
+                            <p><strong>Method 3: Trend-Jacking</strong></p>
+                            <p>Monitor what's happening in your industry and create timely response videos:</p>
+                            <ul>
+                                <li>"What [Big News Event] Means for [Your Niche]"</li>
+                                <li>"Why Everyone's Talking About [New Strategy] (And Should You?)"</li>
+                            </ul>
+                            <p><strong>Output:</strong> Generate 20-30 potential Layer 1 video ideas. Choose the 8-10 that most directly attract your ICP.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Layer 2: Free Training Video Ideas</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p><strong>Goal:</strong> Package your methodology into comprehensive trainings.</p>
+                            <p><strong>The Simple Framework:</strong> Your Layer 2 videos should answer questions like: <em>"What are the core systems I teach that deserve their own in-depth training?"</em></p>
+                            <p>These are typically:</p>
+                            <ul>
+                                <li>Your signature frameworks or methodologies</li>
+                                <li>Step-by-step systems you use with clients</li>
+                                <li>Complete breakdowns of how to solve your ICP's biggest problems</li>
+                            </ul>
+                            <p><strong>Example Structures:</strong></p>
+                            <p><strong>Option 1:</strong> The Complete System Breakdown</p>
+                            <ul>
+                                <li>"The Complete [Your System Name]: How to [Achieve Specific Outcome] in [Timeframe]"</li>
+                            </ul>
+                            <p><strong>Option 2:</strong> The Free Course Format</p>
+                            <ul>
+                                <li>"Free Course: [Topic]" (broken into chapters with timestamps)</li>
+                            </ul>
+                            <p><strong>Option 3:</strong> The Workshop Replay</p>
+                            <ul>
+                                <li>"Full Workshop: How I [Specific Achievement] Using [Your Method]"</li>
+                            </ul>
+                            <p><strong>Output:</strong> You only need ONE core Layer 2 video to start. You can add more later, but nail this one first.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Layer 3: Niche Video Ideas</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p><strong>Goal:</strong> Break your Layer 2 training into 10-15 smaller, specific tactical videos.</p>
+                            <p><strong>The Extraction Method:</strong></p>
+                            <ol>
+                                <li>Watch your Layer 2 training</li>
+                                <li>Write down every major concept, step, or tactic you mention</li>
+                                <li>Each one becomes a standalone Layer 3 video</li>
+                            </ol>
+                            <p>Example: If your Layer 2 training is "The Complete Cold Email System," your Layer 3 videos might be:</p>
+                            <ul>
+                                <li>"How to Find 100 Perfect Prospects in Under 30 Minutes"</li>
+                                <li>"The Subject Line Framework That Gets 65% Open Rates"</li>
+                                <li>"How to Write a Cold Email That Doesn't Sound Like a Cold Email"</li>
+                                <li>"The Follow-Up Sequence That Triples Response Rates"</li>
+                                <li>"How to Handle 'Not Interested' Responses"</li>
+                            </ul>
+                            <p><strong>The Question-Based Approach:</strong> Ask yourself: <em>"What are the top 15 questions prospects ask before they hire me?"</em></p>
+                            <p>Each question becomes a video:</p>
+                            <ul>
+                                <li>"How much does [your service] cost?"</li>
+                                <li>"How long does it take to see results?"</li>
+                                <li>"What if I've already tried [alternative solution]?"</li>
+                            </ul>
+                            <p><strong>Output:</strong> Generate 15-20 Layer 3 video ideas. These will become your nurture library.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Layer 4: Social Proof Video Ideas</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p><strong>Goal:</strong> Showcase real results from real clients.</p>
+                            <p><strong>If You Have Clients:</strong></p>
+                            <ul>
+                                <li>Client interview: "How [Name] Achieved [Result] in [Timeframe]"</li>
+                                <li>Case study breakdown: "Behind the Scenes: How We [Achieved Result] for [Client]"</li>
+                                <li>Client testimonial compilation: "What My Clients Say About Working Together"</li>
+                            </ul>
+                            <p><strong>If You're Just Starting (No Clients Yet):</strong></p>
+                            <ul>
+                                <li>Document your own journey: "I'm Building This System for My Own Business—Here's What's Happening"</li>
+                                <li>Share results from beta testers: "Free Pilot Program Results: [Outcome]"</li>
+                                <li>Interview successful people who use similar methods: "How [Expert] Uses YouTube to Get Clients"</li>
+                            </ul>
+                            <p><strong>The Interview Structure (15-20 min video):</strong></p>
+                            <ol>
+                                <li>Introduce the client and their business (0-2 min)</li>
+                                <li>What was their situation before working with you? (2-5 min)</li>
+                                <li>What was the process of working together? (5-10 min)</li>
+                                <li>What specific results did they achieve? (10-13 min)</li>
+                                <li>What would they say to someone considering working with you? (13-15 min)</li>
+                                <li>Where can people find them? (15-16 min)</li>
+                            </ol>
+                            <p><strong>Output:</strong> Aim to create 2-3 strong social proof videos to start. Add more as you get new client results.</p>
+                        </div>
+                    </div>
+
+                    <hr class="my-8 border-slate-200">
+
+                    <h3>📝 Part 2: Scripting for Conversion (Not for Views)</h3>
+                    <p>Most YouTube advice focuses on scripts designed to maximize watch time and views. That's great for ad revenue, but it's wrong for client acquisition.</p>
+                    
+                    <div class="callout callout-success">
+                        <div class="callout-icon">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p><strong>Your goal isn't to entertain people for 10 minutes. Your goal is to move them closer to a buying decision.</strong></p>
+                        </div>
+                    </div>
+                    
+                    <p>Here's the scripting framework that works for B2B/high-ticket offers:</p>
+                    <p><strong>The B2B Scripting Framework (2025)</strong></p>
+                    <p><strong>1. The Hook (0-30 seconds)</strong></p>
+                    <p>For B2B content, your hook should be concise and professional:</p>
+                    <p><strong>Structure:</strong></p>
+                    <ul>
+                        <li><strong>Confirm the title:</strong> "In this video, I'm going to show you [exactly what the title promises]"</li>
+                        <li><strong>Tease what you'll cover:</strong> "Specifically, we'll cover [3 key points or outcomes]"</li>
+                        <li><strong>Add credentials/quick intro:</strong> "I'm [name], and I've [relevant credential or result]"</li>
+                    </ul>
+                    <p><strong>2. The Body (Structured as Bullets)</strong></p>
+                    <p>Break your content into clear, logical sections that you can script as bullet points. This structure keeps you organized and makes it easy to stay on track while filming.</p>
+                    <p><strong>3. The Outro (30-60 seconds)</strong></p>
+                    <p>End with a clear, direct CTA that matches the funnel layer:</p>
+                    <ul>
+                        <li><strong>Layer 1 CTA:</strong> Link to complete free training</li>
+                        <li><strong>Layer 2 CTA:</strong> Book a strategy call or watch case study</li>
+                        <li><strong>Layer 3 CTA:</strong> Link to Layer 2 training or Layer 4 case study</li>
+                        <li><strong>Layer 4 CTA:</strong> Direct call booking link</li>
+                    </ul>
+                    
+                    <hr class="my-8 border-slate-200">
+                    
+                    <h3>🎥 Part 3: The "2-Hour YouTube CEO" Filming Guide</h3>
+                    <p>One of the biggest myths about YouTube is that you need expensive equipment and a professional studio. This stops most business owners from ever starting.</p>
+                    
+                    <div class="callout callout-idea">
+                        <div class="callout-icon">
+                            <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p><strong>Here's the truth: The script is 90% of the work. Your "studio" is 10%.</strong></p>
+                        </div>
+                    </div>
+
+                    <p><strong>Your Studio Setup (Under $50)</strong></p>
+                    <p>All you need:</p>
+                    <ul>
+                        <li><strong>Camera:</strong> Your iPhone (back camera) or laptop webcam</li>
+                        <li><strong>Microphone:</strong> Your iPhone's built-in mic or a $20 lapel mic from Amazon</li>
+                        <li><strong>Lighting:</strong> Natural light from a window or a $25 ring light</li>
+                        <li><strong>Background:</strong> A clean wall or a simple bookshelf</li>
+                    </ul>
+                    <p>That's it. Some of the highest-earning YouTubers in the B2B space film with an iPhone propped on a stack of books.</p>
+                    <p><strong>The "Talk to James" Technique</strong></p>
+                    <p>Here's the secret to sounding natural on camera: <strong>Stop talking to a camera. Start talking to one specific person.</strong></p>
+                    <p>Before you hit record, imagine you're recording a personal Loom video for a real client or prospect named James (or whatever name you choose). James has the exact problem your video solves. You're explaining the solution directly to him, one-on-one.</p>
+                    <p>This mental shift does two things:</p>
+                    <ol>
+                        <li>Your delivery becomes natural. You stop "performing" and start having a real conversation.</li>
+                        <li>You create a 1-to-1 connection with every viewer. They feel like you're talking directly to them, not to a faceless audience.</li>
+                    </ol>
+                    <p><strong>The Recording Process (2-3 Hours Total Per Month)</strong></p>
+                    <p><strong>Step 1: Batch your filming</strong> - Don't film one video at a time. Block off one 2-3 hour session per month and film all 4 videos back-to-back.</p>
+                    <p><strong>Step 2: Set up once</strong> - Position your camera, test your lighting and audio, do one test recording to make sure everything looks and sounds good.</p>
+                    <p><strong>Step 3: Film each video</strong></p>
+                    <ul>
+                        <li>Put your script on your laptop or tablet next to the camera</li>
+                        <li>Hit record</li>
+                        <li>Talk through your script naturally (don't worry about mistakes—you can edit them out or just keep going)</li>
+                        <li>If you mess up, pause, and start that sentence again</li>
+                    </ul>
+                    <p><strong>Step 4: Do one take per video</strong> - Don't aim for perfection. Aim for authentic. Your viewers don't want a polished, fake "TV presenter" version of you. They want the real you.</p>
+
+                    <div class="callout callout-idea">
+                        <div class="callout-icon">
+                            <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p><strong>Pro tip:</strong> If you stumble over words or lose your place, just say "Let me rephrase that" and keep going. It makes you more relatable.</p>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-8 border-slate-200">
+                    
+                    <h3>🎨 Part 4: Packaging for Clicks (Titles &amp; Thumbnails)</h3>
+                    <p>You can have the best content in the world, but if no one clicks on your video, it doesn't matter. Packaging—your title and thumbnail—is what determines whether someone clicks.</p>
+                    <p><strong>Thumbnail Design Principles</strong></p>
+                    <p><strong>The Goal: Be "Curiously Familiar"</strong></p>
+                    <p>Your thumbnail should feel familiar enough that viewers know what the video is about, but curious enough that they need to click to get the answer. It should add context to the title.</p>
+                    <p><strong>The Formula:</strong></p>
+                    <ul>
+                        <li>A clear, high-contrast image of your face (ideally with an expressive emotion: surprise, concern, confidence)</li>
+                        <li>3-4 bold words of text maximum (not a sentence)</li>
+                        <li>A clean, bright look (avoid clutter and dark colors)</li>
+                        <li>High contrast (your face and text should pop off the background)</li>
+                    </ul>
+                    <p><strong>Examples of Good Thumbnail Text:</strong></p>
+                    <ul>
+                        <li>"The 4-Layer Funnel"</li>
+                        <li>"Client Machine"</li>
+                        <li>"3 Fatal Mistakes"</li>
+                        <li>"No Cold DMs"</li>
+                        <li>"60-Day Plan"</li>
+                    </ul>
+                    <p><strong>What to Avoid:</strong></p>
+                    <ul>
+                        <li>Long sentences of text</li>
+                        <li>More than 4 words</li>
+                        <li>Dark, moody colors (they don't stand out in the feed)</li>
+                        <li>Multiple images or split-screens (too busy)</li>
+                        <li>Text that's too small to read on mobile</li>
+                    </ul>
+                    <p><strong>Tool Recommendations:</strong></p>
+                    <ul>
+                        <li>Canva (free, easy to use)</li>
+                        <li>Photoshop (if you have design experience)</li>
+                    </ul>
+
+                    <hr class="my-8 border-slate-200">
+
+                    <p><strong>Title Writing Principles</strong></p>
+                    <p>Your title has one job: work with your thumbnail to make someone click.</p>
+                    <p><strong>The 3-Way Test:</strong> Every title should pass these three tests:</p>
+                    <ol>
+                        <li><strong>Is it clear?</strong> Can someone instantly understand what the video is about?</li>
+                        <li><strong>Is it value-driven?</strong> Does it promise a specific benefit or outcome?</li>
+                        <li><strong>Is it curiosity-oriented?</strong> Does it make them want to know more?</li>
+                    </ol>
+                    <p><strong>The Formula (Under 70 Characters):</strong></p>
+                    <p><strong>Option 1: How-To + Specific Outcome</strong></p>
+                    <ul>
+                        <li>"How to Get 10 High-Ticket Clients Per Month Using YouTube"</li>
+                        <li>"How I Built a 7-Figure Coaching Business Without Paid Ads"</li>
+                    </ul>
+                    <p><strong>Option 2: Problem + Solution</strong></p>
+                    <ul>
+                        <li>"Why Your Leads Ghost After Booking (And How to Fix It)"</li>
+                        <li>"Your Setters Can't Book Meetings (Here's What's Actually Wrong)"</li>
+                    </ul>
+                    <p><strong>Option 3: Listicle + Specific Benefit</strong></p>
+                    <ul>
+                        <li>"3 YouTube Mistakes Costing You $10K/Month in Lost Clients"</li>
+                        <li>"The 4-Layer Funnel That Books My Calendar on Autopilot"</li>
+                    </ul>
+                    <p><strong>Option 4: Curiosity + Value</strong></p>
+                    <ul>
+                        <li>"The Client Acquisition System No One's Teaching"</li>
+                        <li>"What I Learned Signing 47 Clients from YouTube"</li>
+                    </ul>
+                    <p><strong>What to Avoid:</strong></p>
+                    <ul>
+                        <li>Clickbait with no substance ("You Won't BELIEVE What Happened...")</li>
+                        <li>Vague promises ("How to Succeed on YouTube")</li>
+                        <li>ALL CAPS or excessive punctuation ("THE BEST WAY TO GET CLIENTS!!!")</li>
+                    </ul>
+                    
+                    <hr class="my-8 border-slate-200">
+                    
+                    <h3>🔗 Part 5: Activating the Funnel with Internal Linking</h3>
+                    <p>Creating the 4 layers isn't enough. You have to connect them. This is where most people fail—they create great content but don't guide viewers through the journey.</p>
+                    <p><strong class="highlight-teal">The Linking Strategy</strong></p>
+                    <p>Every video should have multiple CTAs that guide viewers to the next step:</p>
+                    <p><strong class="highlight-yellow">1. Verbal In-Video CTA (during the video)</strong></p>
+                    <ul>
+                        <li>At the 30-40% mark: "By the way, if you want the complete system breakdown, I have a full free training—link in the description"</li>
+                        <li>At the end: "Next, you should watch [specific video title]. I'll link to it on the end screen and in the description"</li>
+                    </ul>
+                    <p><strong class="highlight-yellow">2. Pinned Comment (immediately after publishing)</strong></p>
+                    <p>Post a comment that says: "🔗 Watch the full free training here: [YouTube link]" or "🔗 Ready to work together? Book a strategy call: [link]"</p>
+                    <p>Then pin it to the top of the comments.</p>
+                    <p><strong class="highlight-yellow">3. Description Links (first 2 lines)</strong></p>
+                    <p>The first 150 characters of your description are visible before someone clicks "Show More." Put your most important link here.</p>
+                    <p><strong class="highlight-yellow">4. End-Screen Cards (last 20 seconds)</strong></p>
+                    <p>Use YouTube's end-screen feature to add clickable cards that link to:</p>
+                    <ul>
+                        <li>Another specific video</li>
+                        <li>Your playlist</li>
+                        <li>A subscribe button</li>
+                    </ul>
+                </section>
+
+                <hr class="my-12 border-slate-200">
+                
+                <section id="section-4">
+                    <h2>Section 4: Pre-Call Sequence System</h2>
+                    <p>Most business owners make a critical mistake: they drive traffic straight from YouTube to a calendar booking link. The prospect books a call, shows up knowing very little about you, and you spend the entire call educating them instead of closing them.</p>
+                    
+                    <div class="callout callout-success">
+                        <div class="callout-icon">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p><strong>The solution is a Pre-Call Sequence</strong>—a system that educates, qualifies, and pre-sells prospects before they ever get on a call with you.</p>
+                            <p>When implemented correctly, prospects show up to calls already convinced they want to work with you. Your close rate skyrockets because you're no longer selling—you're simply confirming the fit.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>🔄 The Complete Pre-Call Sequence Flow</h3>
+                    <p>Here's the system:</p>
+                    <p><span class="highlight-blue">YouTube Client Funnel</span> → <span class="highlight-blue">Landing Page with VSL</span> → <span class="highlight-blue">Calendar Booking</span> → <span class="highlight-blue">Pre-Call Education Sequence</span> → <span class="highlight-blue">Sales Call</span></p>
+
+                    <hr class="my-8 border-slate-200">
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Component 1: The Landing Page with VSL</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p>Instead of linking directly to your calendar, send prospects to a dedicated landing page that contains a Video Sales Letter (VSL).</p>
+                            <p><strong>Why this works:</strong></p>
+                            <ul>
+                                <li>It gives you one more opportunity to pre-sell before they book</li>
+                                <li>It filters out unqualified prospects (tire-kickers won't watch a 10-15 minute video)</li>
+                                <li>It positions you as the authority before you ever speak</li>
+                            </ul>
+                            <p><strong>The VSL Framework (10-15 minutes):</strong></p>
+                            <p><strong>Section 1: The Hook (0-1 min)</strong></p>
+                            <ul>
+                                <li>"You're here because you watched my video on [topic]"</li>
+                                <li>"If you're considering booking a call, this video will show you exactly what to expect and whether we're a good fit"</li>
+                            </ul>
+                            <p><strong>Section 2: Who This Is For (1-3 min)</strong></p>
+                            <ul>
+                                <li>Describe your ideal client in detail</li>
+                                <li>"This is specifically for [ICP description]"</li>
+                                <li>"If that's you, here's what you can expect when we work together"</li>
+                            </ul>
+                            <p><strong>Section 3: The Problem & Why It Exists (3-6 min)</strong></p>
+                            <ul>
+                                <li>The core problem your ICP faces</li>
+                                <li>Explain why previous solutions haven't worked</li>
+                                <li>Build the case for why your methodology is different</li>
+                            </ul>
+                            <p><strong>Section 4: The Solution Overview (6-10 min)</strong></p>
+                            <ul>
+                                <li>Walk through your process at a high level</li>
+                                <li>Show examples or case study snippets</li>
+                                <li>Explain the transformation they can expect</li>
+                            </ul>
+                            <p><strong>Section 5: What Happens on the Call (10-12 min)</strong></p>
+                            <ul>
+                                <li>"Here's exactly what we'll cover on our strategy call"</li>
+                                <li>Set expectations: "This isn't a pushy sales call. We'll audit your current situation, identify the gaps, and determine if this system is right for you"</li>
+                                <li>Address common concerns: "If it's not a fit, I'll tell you. If it is, we'll show you exactly how we'd build this for you"</li>
+                            </ul>
+                            <p><strong>Section 6: Next Steps (12-15 min)</strong></p>
+                            <ul>
+                                <li>"If this resonates with you, click the button below to book your free strategy call"</li>
+                                <li>"After you book, you'll receive immediate access to our pre-call resource library"</li>
+                                <li>Strong CTA button: "Book Your Free Strategy Call"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Component 2: The Pre-Call Education Sequence</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p>Once someone books a call, most business owners just send a calendar confirmation and call it a day. This is a massive missed opportunity.</p>
+                            <div class="callout callout-success">
+                                <div class="callout-icon">
+                                    <i data-lucide="target" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p><strong>The Goal:</strong> By the time prospects get on a call with you, they should already be 80% convinced. The call becomes a "confirmation conversation," not a "convince them conversation."</p>
+                                </div>
+                            </div>
+                            <p><strong>What to Include in Your Pre-Call Resource Library</strong></p>
+                            <p>Create a simple resource page (can be a Google Doc, Notion page, or a simple website) that contains:</p>
+                            <p><strong>1. Welcome Video: "What to Expect When Working With Us" (5-7 minutes)</strong></p>
+                            <p>This video should cover:</p>
+                            <ul>
+                                <li>Introduction: "Thanks for booking a call. I wanted to record this quick video to give you a behind-the-scenes look at our process"</li>
+                                <li>Our Process: Walk through your methodology step-by-step</li>
+                                <li>What Makes You Different: Explain your unique approach and why it works better than alternatives</li>
+                                <li>Client Experience: Describe what it's actually like to work with you</li>
+                                <li>Setting Expectations: "On our call, we'll review your specific situation and show you exactly how we'd implement this for your business"</li>
+                            </ul>
+                            <p><strong>2. Client Interview Library (3-5 case study videos)</strong></p>
+                            <p>Provide access to 3-5 of your best client interview videos. These should showcase:</p>
+                            <ul>
+                                <li>Different types of clients (so prospects can see someone like them)</li>
+                                <li>Different starting points (some had no YouTube presence, some had a channel but no system)</li>
+                                <li>Specific, measurable results</li>
+                            </ul>
+                            <p><strong>3. Frequently Asked Questions (Written or Video Format)</strong></p>
+                            <p>Address the most common questions and objections prospects have before calls:</p>
+                            <ul>
+                                <li>How much does this cost?</li>
+                                <li>How long does it take to see results?</li>
+                                <li>What if I've never been on camera before?</li>
+                                <li>Do you guarantee results?</li>
+                                <li>What's your refund policy?</li>
+                                <li>How is this different from hiring a video editor or YouTube manager?</li>
+                                <li>How much time will this take me?</li>
+                                <li>What if I'm already working with another agency or doing this myself?</li>
+                            </ul>
+                            <p><strong>4. Bonus: "Common Mistakes" or "What Not to Do" Resource</strong></p>
+                            <p>Provide a written guide or short video covering:</p>
+                            <ul>
+                                <li>The 3 biggest mistakes business owners make with YouTube</li>
+                                <li>Why most YouTube channels fail to generate clients</li>
+                                <li>What to look for in a YouTube partner/agency</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item mt-4">
+                        <div class="accordion-header flex justify-between items-center w-full p-5 font-semibold text-left bg-slate-100 text-slate-800 rounded-t-lg hover:bg-slate-200 cursor-pointer">
+                            <span>Component 3: The Automated Email Sequence</span>
+                            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 transition-transform"></i>
+                        </div>
+                        <div class="accordion-content p-5 border border-t-0 border-slate-200 rounded-b-lg">
+                            <p>After someone books a call, set up an automated email sequence that delivers the pre-call resources and keeps you top-of-mind.</p>
+                            <p><strong>Email 1: Immediately After Booking</strong> (Confirmation + Welcome)</p>
+                            <p><strong>Email 2: 3 Days Before the Call</strong> (Case Study + Reminder)</p>
+                            <p><strong>Email 3: 1 Day Before the Call</strong> (Final Reminder + Prep)</p>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="my-12 border-slate-200">
+                
+                <section id="section-5">
+                    <h2>Section 5: Your 60-Day Execution Plan</h2>
+                    <p>Now that you understand the system, here's exactly how to implement it in the next 60 days.</p>
+                    
+                    <div class="callout callout-idea">
+                        <div class="callout-icon">
+                            <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p><strong>The key principle: Start from the bottom and work your way up.</strong> Build your "Closer" and "Engine" first, then create the content that drives traffic to them.</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="!text-brand-600">📅 Month 1: Foundation (Weeks 1-4)</h3>
+                    <p><strong>Goal:</strong> Build your conversion assets (the videos that close deals).</p>
+                    
+                    <div class="mt-6 p-6 bg-slate-50 rounded-lg border border-slate-200">
+                        <h4 class="text-xl font-semibold text-slate-800"><span class="highlight-yellow">Week 1: Planning &amp; Preparation</span></h4>
+                        <div class="mt-4 space-y-3">
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Define your Ideal Client Profile in detail</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Map out your unique methodology/framework</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Identify 2-3 potential clients for case study interviews (or plan to document your own results)</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Write your Layer 2 training outline</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Set up your filming space (iPhone + lighting + clean background)</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-6 bg-slate-50 rounded-lg border border-slate-200">
+                        <h4 class="text-xl font-semibold text-slate-800"><span class="highlight-yellow">Week 2: Create Layer 4 Content (Social Proof)</span></h4>
+                        <div class="mt-4 space-y-3">
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Film 1-2 client interview videos (15-20 minutes each)</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Edit and publish the videos</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Write compelling titles and create thumbnails</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Optimize descriptions with clear CTAs to book a call</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-6 bg-slate-50 rounded-lg border border-slate-200">
+                        <h4 class="text-xl font-semibold text-slate-800"><span class="highlight-yellow">Week 3-4: Create Layer 2 Content (Free Training)</span></h4>
+                        <div class="mt-4 space-y-3">
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Write your full Layer 2 script (aim for 45-90 minutes of content)</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Film your in-depth training video</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Edit and publish the video</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Create a high-quality thumbnail</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Write a comprehensive description with timestamps, links to Layer 4 videos, and booking link</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Add end screens linking to your Layer 4 case studies</span></div>
+                        </div>
+                    </div>
+
+                    <hr class="my-8 border-slate-200">
+                    
+                    <h3 class="!text-brand-600">📅 Month 2: Attraction &amp; Nurture (Weeks 5-8)</h3>
+                    <p><strong>Goal:</strong> Create discovery content that drives traffic to your Layer 2 training, and nurture content that keeps prospects engaged.</p>
+
+                    <div class="mt-6 p-6 bg-slate-50 rounded-lg border border-slate-200">
+                        <h4 class="text-xl font-semibold text-slate-800"><span class="highlight-yellow">Week 5-6: Create Layer 1 Content (Discovery)</span></h4>
+                        <div class="mt-4 space-y-3">
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Research 8-10 high-intent keywords your ICP is searching for</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Create 4 discovery videos (10-15 minutes each)</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Film all 4 videos in one batch filming session (2-3 hours total)</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Edit and publish videos</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Optimize all titles, thumbnails, and descriptions</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Add clear CTAs pointing to your Layer 2 training in every video</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-6 bg-slate-50 rounded-lg border border-slate-200">
+                        <h4 class="text-xl font-semibold text-slate-800"><span class="highlight-yellow">Week 7-8: Create Layer 3 Content (Niche/Nurture)</span></h4>
+                        <div class="mt-4 space-y-3">
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Break down your Layer 2 training into 10-15 specific topics</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Create 4 niche videos (8-12 minutes each)</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Film all 4 videos in one batch session</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Edit and publish videos</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Link each video back to Layer 2 (for context) and Layer 4 (for proof)</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-6 bg-slate-50 rounded-lg border border-slate-200">
+                        <h4 class="text-xl font-semibold text-slate-800"><span class="highlight-yellow">Week 6-7: Create Your Landing Page &amp; VSL</span></h4>
+                        <div class="mt-4 space-y-3">
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Script your 10-15 minute VSL</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Film and edit your VSL</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Build your landing page</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Add your VSL, clear headline, CTA button, and trust elements</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Connect your calendar booking link</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-6 bg-slate-50 rounded-lg border border-slate-200">
+                        <h4 class="text-xl font-semibold text-slate-800"><span class="highlight-yellow">Week 7-8: Build Your Pre-Call Resource Library</span></h4>
+                        <div class="mt-4 space-y-3">
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Script and film your "How We Work" video (5-7 minutes)</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Organize your best 3-5 client interview videos into a playlist</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Write out your FAQ document (or film FAQ videos)</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Create a simple resource page (Notion, Google Doc, or website)</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Set up your automated email sequence (3 emails)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-6 bg-slate-50 rounded-lg border border-slate-200">
+                        <h4 class="text-xl font-semibold text-slate-800"><span class="highlight-yellow">Week 8: Set Up Your Email Automation</span></h4>
+                        <div class="mt-4 space-y-3">
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Write your 3 pre-call emails</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Set up the automation in your email platform</span></div>
+                            <div class="plan-item"><i data-lucide="check-square"></i><span>Test the entire flow from booking → emails → resource access</span></div>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-8 border-slate-200">
+                    
+                    <h3>📊 What to Expect in Your First 60 Days</h3>
+                    <p>Let's set realistic expectations:</p>
+                    <p><strong class="highlight-teal">Weeks 1-4:</strong></p>
+                    <ul>
+                        <li>Your Layer 4 and Layer 2 videos will start getting views (likely low—50-200 views in the first few weeks)</li>
+                        <li>You may get your first few clicks to your booking link</li>
+                        <li>The algorithm is learning who to show your content to</li>
+                    </ul>
+                    <p><strong class="highlight-teal">Weeks 5-8:</strong></p>
+                    <ul>
+                        <li>Your Layer 1 discovery videos will start driving traffic to your Layer 2 training</li>
+                        <li>Your Layer 2 training watch time will increase</li>
+                        <li>You should start seeing your first booked calls (expect 2-5 calls in Month 2)</li>
+                        <li>The system is starting to work, but it's not fully optimized yet</li>
+                    </ul>
+                    <p><strong class="highlight-teal">Day 60 and Beyond:</strong></p>
+                    <ul>
+                        <li>The algorithm has more data and will show your videos to more of your ICP</li>
+                        <li>Your older videos continue generating views and leads (compounding effect)</li>
+                        <li>You should be getting 5-10 booked calls per month</li>
+                        <li>Each new video you add strengthens the entire system</li>
+                    </ul>
+
+                    <div class="callout callout-warning">
+                        <div class="callout-icon">
+                            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p><strong>Key Insight:</strong> YouTube is a long-term asset. Unlike social media where content dies in 24 hours, your YouTube videos will continue generating leads for months and years. A video you publish today might generate 70% of its total leads in the next 2 years.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <hr class="my-12 border-slate-200">
+                
+                <section id="section-6">
+                    <h2>Section 6: The Outcome—Your Automated Client Machine</h2>
+                    <h3>😓 The "Before" State</h3>
+                    <p>Let's recap where most coaches, consultants, and agency owners are stuck before implementing this system:</p>
+                    <p><strong>The Content Treadmill:</strong></p>
+                    <ul>
+                        <li>Posting daily on Instagram, TikTok, or LinkedIn</li>
+                        <li>Spending 2-3 hours per day creating content</li>
+                        <li>Getting views and engagement but low-quality leads</li>
+                        <li>Constantly feeling like you have to "feed the algorithm" or your lead flow dies</li>
+                    </ul>
+                    <p><strong>The Lead Quality Problem:</strong></p>
+                    <ul>
+                        <li>Leads DMing you asking for free advice</li>
+                        <li>"Interested" prospects who ghost after the first conversation</li>
+                        <li>Having to convince people to get on calls</li>
+                        <li>Low show-up rates for booked calls</li>
+                        <li>Spending entire sales calls educating prospects instead of closing them</li>
+                    </ul>
+                    <p><strong>The Unpredictable Revenue:</strong></p>
+                    <ul>
+                        <li>Good months and bad months with no clear pattern</li>
+                        <li>Relying on referrals, cold outreach, or paid ads (all expensive or time-intensive)</li>
+                        <li>Feeling like you're always "hunting" for the next client</li>
+                    </ul>
+                    
+                    <hr class="my-8 border-slate-200">
+                    
+                    <h3>✨ The "After" State</h3>
+                    <p>After implementing the 4-Layer YouTube Client Funnel and Pre-Call Sequence, here's what changes:</p>
+                    <p><strong>A Predictable System:</strong></p>
+                    <ul>
+                        <li>Spending 2-3 hours per month creating content (not per day)</li>
+                        <li>Every video is a strategic asset that works 24/7</li>
+                        <li>Building a library of content that generates leads on autopilot</li>
+                    </ul>
+                    <p><strong>High-Quality, Pre-Sold Leads:</strong></p>
+                    <ul>
+                        <li>Prospects booking calls after watching 60+ minutes of your content</li>
+                        <li>They already understand your methodology</li>
+                        <li>They've seen your case studies and client results</li>
+                        <li>They're coming to the call asking "How do we get started?" not "What do you do?"</li>
+                    </ul>
+                    <p><strong>The Compounding Effect:</strong></p>
+                    <ul>
+                        <li>Videos you create today generate leads for years</li>
+                        <li>Each new video strengthens the entire funnel</li>
+                        <li>Your older content continues working while you focus on serving clients</li>
+                        <li>Month 3 is better than Month 2, Month 6 is better than Month 3, and so on</li>
+                    </ul>
+                    <p><strong>Predictable Revenue:</strong></p>
+                    <ul>
+                        <li>5-10 pre-sold, high-ticket sales calls booked every month</li>
+                        <li>Higher close rates (because prospects are pre-educated and pre-sold)</li>
+                        <li>Consistent, predictable lead flow that doesn't require daily content creation</li>
+                        <li>Freedom to focus on delivery and serving clients instead of constantly hunting for leads</li>
+                    </ul>
+                </section>
+                
+                <hr class="my-12 border-slate-200">
+                
+                <section id="section-7">
+                    <h2>🔄 The Real Transformation</h2>
+                    <p>The shift isn't just tactical—it's psychological.</p>
+                    <p><strong>Before:</strong> You feel like a hamster on a wheel, constantly creating content just to stay visible.</p>
+                    <p><strong>After:</strong> You feel like an architect who built a machine that runs whether you're filming or not.</p>
+                    <p><strong>Before:</strong> You're trading time for leads (more content = more leads).</p>
+                    <p><strong>After:</strong> You're building assets that appreciate in value (old content generates new leads).</p>
+                    <p><strong>Before:</strong> Prospects see you as a "free teacher" on social media.</p>
+                    <p><strong>After:</strong> Prospects see you as the definitive expert they need to hire.</p>
+
+                    <div class="callout callout-success">
+                        <div class="callout-icon">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p><strong>This is the power of an intentional system vs. random acts of content.</strong></p>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="my-12 border-slate-200">
+
+                <section id="section-8">
+                    <h2>🚀 The "Done-For-You" Shortcut</h2>
+                    <p>If you've made it this far, you understand the power of the 4-Layer YouTube Client Funnel. You know exactly what to create, how to script it, how to film it, and how to connect it all together.</p>
+                    <p>But here's the truth: <strong>knowing the system and implementing it are two different things.</strong></p>
+                    <p>Most business owners who read this playbook will get excited, start planning, and then get overwhelmed by:</p>
+                    <ul>
+                        <li>The time it takes to script, film, and edit</li>
+                        <li>The technical details of titles, thumbnails, and SEO</li>
+                        <li>The uncertainty of "Am I doing this right?"</li>
+                        <li>The patience required to build the system while still running their business</li>
+                    </ul>
+                    <p>If that's you, there's a shortcut.</p>
+                    
+                    <div class="callout callout-idea">
+                        <div class="callout-icon">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p><strong>My agency, Appointquisition, specializes in building this exact 4-Layer Client Funnel for high-ticket coaches, consultants, and agency owners.</strong></p>
+                            <h3 class="!mt-4">Here's how we work:</h3>
+                            <p><strong>Our Promise:</strong> We add an extra 5-10 pre-sold, high-ticket sales calls to your calendar every month—without you spending more than 3 hours per month on content.</p>
+                            <p><strong>Our Process:</strong></p>
+                            <ol>
+                                <li><strong>Strategy &amp; Funnel Architecture:</strong> We map out your unique 4-Layer Conviction Funnel</li>
+                                <li><strong>Done-For-You Scripting:</strong> We deliver ready-to-film scripts based on proven retention frameworks</li>
+                                <li><strong>You Film:</strong> You spend 2-3 hours per month recording videos (that's your only job)</li>
+                                <li><strong>Full-Stack Production:</strong> We handle all editing, graphics, titles, thumbnails, descriptions, and SEO</li>
+                                <li><strong>System Management:</strong> We publish the content, build out the funnel connections, and provide ongoing optimization</li>
+                            </ol>
+                            <h3 class="!mt-4">Who This Is For:</h3>
+                            <ul>
+                                <li>✅ Coaches, consultants, or agency owners selling $3K-$25K+ programs</li>
+                                <li>✅ You're already generating revenue but want a predictable, scalable client acquisition system</li>
+                                <li>✅ You're tired of the content treadmill and want to build long-term assets</li>
+                                <li>✅ You're willing to invest 3 hours per month to create content that works for you 24/7</li>
+                            </ul>
+                            <h3 class="!mt-4">Next Steps:</h3>
+                            <p>If you want us to build this entire system for you, book a free YouTube strategy call.</p>
+                            <p>On that call, we'll:</p>
+                            <ul>
+                                <li>✅ Audit your current YouTube presence (or lack thereof)</li>
+                                <li>✅ Identify the biggest gaps in your content strategy</li>
+                                <li>✅ Show you exactly how we'd build your 4-Layer Client Funnel</li>
+                                <li>✅ Walk you through our process, timeline, and investment</li>
+                            </ul>
+                            <p>This isn't a pushy sales call. If it's not a fit, we'll tell you. If it is, we'll show you exactly how we'd implement this system for your specific business.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <hr class="my-12 border-slate-200">
+                
+                <section id="section-9">
+                    <h2>💭 One Final Thought</h2>
+                    <p>Whether you implement this system yourself or work with us, the most important thing is that you <strong>start building assets instead of renting attention.</strong></p>
+                    <p>Every Instagram Reel you create has a <strong>24-hour lifespan.</strong></p>
+                    <p>Every YouTube video you create has a <strong>24-month (or longer) lifespan.</strong></p>
+                    <p><strong>The choice is yours.</strong></p>
+                    <p><strong>Build the machine. Escape the treadmill.</strong></p>
+                </section>
+                
+                <footer class="mt-16 pt-8 border-t border-slate-200">
+                    <p class="text-base text-slate-500"><em>— Umais Shahid</em></p>
+                    <p class="text-base text-slate-500"><em>Founder, Appointquisition</em></p>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebarNav = document.querySelector('.sidebar-nav');
+            const tocList = document.getElementById('toc-list');
+            const mainContent = document.querySelector('main');
+            const sections = mainContent.querySelectorAll('section[id]');
+            const accordions = document.querySelectorAll('.accordion-item');
+
+            // --- 1. Generate Table of Contents ---
+            sections.forEach((section, index) => {
+                const titleEl = section.querySelector('h2');
+                if (titleEl) {
+                    const title = titleEl.innerText;
+                    const id = section.id;
+
+                    // Create sidebar link
+                    const sidebarLink = document.createElement('a');
+                    sidebarLink.href = `#${id}`;
+                    sidebarLink.textContent = title;
+                    sidebarLink.dataset.targetId = id;
+                    sidebarNav.appendChild(sidebarLink);
+
+                    // Create main TOC link
+                    if (id !== 'section-toc') {
+                         const tocItem = document.createElement('li');
+                         const tocLink = document.createElement('a');
+                         tocLink.href = `#${id}`;
+                         tocLink.textContent = title;
+                         tocLink.className = "text-brand-600 hover:text-brand-800 hover:underline text-lg font-medium";
+                         tocLink.dataset.targetId = id;
+                         tocItem.appendChild(tocLink);
+                         tocList.appendChild(tocItem);
+                    }
+                }
+            });
+            
+            const navLinks = document.querySelectorAll('.sidebar-nav a, #toc-list a');
+
+            // --- 2. Implement Smooth Scrolling ---
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // --- 3. Implement Scrollspy (Active Link Highlighting) ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        document.querySelectorAll('.sidebar-nav a').forEach(a => {
+                            if (a.dataset.targetId === id) {
+                                a.classList.add('active');
+                            } else {
+                                a.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-20% 0px -70% 0px', threshold: 0.1 }); // Trigger when section is in the middle 10% of viewport
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- 4. Initialize Accordions ---
+            accordions.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                const content = item.querySelector('.accordion-content');
+                const arrow = header.querySelector('.accordion-arrow');
+
+                // Start with content hidden
+                content.classList.add('hidden');
+                
+                header.addEventListener('click', () => {
+                    const isHidden = content.classList.contains('hidden');
+                    
+                    if (isHidden) {
+                        // Open this accordion
+                        content.classList.remove('hidden');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        arrow.style.transform = 'rotate(180deg)';
+                    } else {
+                        // Close this accordion
+                        content.style.maxHeight = '0';
+                        // Wait for transition to finish before adding 'hidden'
+                        setTimeout(() => {
+                           content.classList.add('hidden');
+                        }, 300); // Must match transition duration
+                        arrow.style.transform = 'rotate(0deg)';
+                    }
+                });
+                
+                // Set initial max-height for CSS transition
+                content.style.maxHeight = '0';
+            });
+            
+            // --- 5. Render Lucide Icons ---
+            lucide.createIcons();
+        });
+    </script>
+
+</body>
+</html>
+
